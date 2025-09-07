@@ -1,0 +1,34 @@
+<div class="plant-container">
+  <h2>Plant Details</h2>
+
+  <label for="plantName">Plant Name:</label>
+  <input
+    id="plantName"
+    type="text"
+    [(ngModel)]="plantName"
+    placeholder="Enter plant name"
+  />
+
+  <label for="price">Price:</label>
+  <input
+    id="price"
+    type="number"
+    [(ngModel)]="price"
+    placeholder="Enter price"
+  />
+
+  <label for="quantity">Quantity:</label>
+  <input
+    id="quantity"
+    type="number"
+    [(ngModel)]="quantity"
+    placeholder="Enter quantity"
+  />
+
+  <div class="buttons">
+    <button (click)="calculateTotal()">Calculate Total</button>
+    <button (click)="clearFields()">Clear</button>
+  </div>
+
+  <p class="message">{{ totalPriceMessage }}</p>
+</div>

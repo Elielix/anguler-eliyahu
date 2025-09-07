@@ -1,0 +1,28 @@
+<div class="products-container">
+  <h2>Available Products</h2>
+
+  <div
+    class="product-card"
+    *ngFor="let p of products; let i = index"
+    [ngClass]="{ expensive: p.price >= 40, cheap: p.price < 40 }"
+  >
+    <img [src]="p.picture" [alt]="p.name" />
+
+    <h3>{{ i + 1 }}. {{ p.name | uppercase }}</h3>
+
+    <p><strong>Code:</strong> {{ p.code }}</p>
+    <p>
+      <strong>Price:</strong>
+      {{ p.price | currency : 'USD' : 'symbol' : '1.0-0' }}
+    </p>
+
+    <p *ngIf="!p.inStock" class="badge">Out of stock</p>
+    <p *ngIf="p.rating !== undefined">
+      Rating: {{ p.rating | number : '1.1-1' }} / 5
+    </p>
+
+    <button (click)="buyProduct(p)" [disabled]="!p.inStock">
+      {{ p.inStock ? 'Buy Me' : 'Unavailable' }}
+    </button>
+  </div>
+</div>

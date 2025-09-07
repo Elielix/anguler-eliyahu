@@ -1,0 +1,22 @@
+div {
+  margin: 10px 0;
+  padding: 10px 20px;
+  background-color: #fad7a0;
+  text-align: center;
+}
+
+p {
+  font-size: 14px;
+}
+
+.btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #c0392b;
+}
